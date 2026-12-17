@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --board-bg: transparent;
+    --grid-line: #14b8a6;
+    --cell-bg: transparent;
+    --cell-hover: rgba(20, 184, 166, 0.09);
+    --cell-border: #14b8a6;
+    --x-color: #0d9488;
+    --o-color: #f97316;
+    --win-highlight-x: rgba(13, 148, 136, 0.12);
+    --win-highlight-o: rgba(249, 115, 22, 0.12);
+    --accent-glow: rgba(13, 148, 136, 0.14);
+    --overlay-bg: rgba(250, 248, 245, 0.90);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #faf8f5;
+    color: #0f172a;
+  }
+}
+
+.themed-board {
+  background-color: var(--board-bg);
+}
+
+.themed-cell {
+  background-color: var(--cell-bg);
+  border-color: var(--cell-border);
+}
+
+.themed-cell:hover:not(:disabled) {
+  background-color: var(--cell-hover);
+}
+
+@keyframes ga-mark-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ga-strike-draw {
+  0% {
+    stroke-dashoffset: 450;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-mark-pop {
+  animation: ga-mark-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-strike-draw {
+  stroke-dasharray: 450;
+  stroke-dashoffset: 450;
+  animation: ga-strike-draw 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ga-result-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ga-toast-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ga-confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg) scale(0.9);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(270px) rotate(520deg) scale(1);
+  }
+}
+
+@keyframes ga-score-bump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-result-in {
+  animation: ga-result-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-toast-pop {
+  animation: ga-toast-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-score-bump {
+  animation: ga-score-bump 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.confetti-piece {
+  animation: ga-confetti-fall var(--fall-dur, 1.6s) cubic-bezier(0.2, 0.8, 0.3, 1) var(--fall-delay, 0s) forwards;
+}

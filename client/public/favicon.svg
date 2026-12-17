@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="108" fill="#0a1512"/>
+  <!-- 3x3 Grid Lines -->
+  <rect x="172" y="44" width="24" height="424" rx="2" fill="#e3ecf6"/>
+  <rect x="316" y="44" width="24" height="424" rx="2" fill="#e3ecf6"/>
+  <rect x="44" y="172" width="424" height="24" rx="2" fill="#e3ecf6"/>
+  <rect x="44" y="316" width="424" height="24" rx="2" fill="#e3ecf6"/>
+  <!-- Top-Left Emerald X -->
+  <path d="M74 74L142 142M142 74L74 142" stroke="#10b77a" stroke-width="24" stroke-linecap="butt"/>
+  <!-- Center Gold Crown + Emerald Circle -->
+  <path d="M226 244L220 212L242 226L256 202L270 226L292 212L286 244C268 238 244 238 226 244Z" fill="#f7b519"/>
+  <circle cx="256" cy="274" r="32" fill="#10b77a"/>
+  <!-- Bottom-Right Sky Blue O -->
+  <circle cx="404" cy="404" r="36" stroke="#28aaf5" stroke-width="22"/>
+</svg>

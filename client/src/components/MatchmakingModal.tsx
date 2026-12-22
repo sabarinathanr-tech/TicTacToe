@@ -218,7 +218,7 @@ export const MatchmakingModal: React.FC<MatchmakingModalProps> = ({
             }}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-all duration-150 ${
               tab === 'ranked'
-                ? 'bg-white text-teal-700 shadow-xs'
+                ? 'bg-white text-teal-700 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -234,7 +234,7 @@ export const MatchmakingModal: React.FC<MatchmakingModalProps> = ({
             }}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-all duration-150 ${
               tab === 'custom'
-                ? 'bg-white text-teal-700 shadow-xs'
+                ? 'bg-white text-teal-700 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -250,7 +250,7 @@ export const MatchmakingModal: React.FC<MatchmakingModalProps> = ({
             }}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-all duration-150 ${
               tab === 'bot'
-                ? 'bg-white text-teal-700 shadow-xs'
+                ? 'bg-white text-teal-700 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -397,7 +397,7 @@ export const MatchmakingModal: React.FC<MatchmakingModalProps> = ({
                   />
                   <button
                     type="submit"
-                    className="rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-all duration-150 hover:bg-orange-600 active:scale-[0.98]"
+                    className="rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition-all duration-150 hover:bg-orange-600 active:scale-[0.98]"
                   >
                     JOIN
                   </button>

@@ -84,7 +84,7 @@ const SampleThemeBoard: React.FC<{ tokens: ThemeTokens; active?: boolean }> = ({
       </div>
 
       {/* Color Swatch Strip */}
-      <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-white/85 px-1.5 py-1 shadow-sm backdrop-blur-xs">
+      <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-white/90 px-1.5 py-1 shadow-sm backdrop-blur-sm">
         <span
           style={{ backgroundColor: isTransparent ? '#faf8f5' : boardBg }}
           className="h-2.5 w-2.5 rounded-full ring-1 ring-black/15"

@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('hub')}
               className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
                 activeTab === 'hub'
-                  ? 'bg-white text-teal-700 shadow-xs ring-1 ring-teal-500/20'
+                  ? 'bg-white text-teal-700 shadow-sm ring-1 ring-teal-500/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('leaderboard')}
               className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
                 activeTab === 'leaderboard'
-                  ? 'bg-white text-teal-700 shadow-xs ring-1 ring-teal-500/20'
+                  ? 'bg-white text-teal-700 shadow-sm ring-1 ring-teal-500/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('shop')}
               className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
                 activeTab === 'shop'
-                  ? 'bg-white text-teal-700 shadow-xs ring-1 ring-teal-500/20'
+                  ? 'bg-white text-teal-700 shadow-sm ring-1 ring-teal-500/20'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -209,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Sign In</span>
@@ -226,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => onSelectTab('hub')}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
-                activeTab === 'hub' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600'
+                activeTab === 'hub' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'
               }`}
             >
               <Gamepad2 className="h-3.5 w-3.5" />
@@ -236,7 +236,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => onSelectTab('leaderboard')}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
-                activeTab === 'leaderboard' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600'
+                activeTab === 'leaderboard' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'
               }`}
             >
               <Trophy className="h-3.5 w-3.5" />
@@ -246,7 +246,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => onSelectTab('shop')}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
-                activeTab === 'shop' ? 'bg-white text-teal-700 shadow-xs' : 'text-slate-600'
+                activeTab === 'shop' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'
               }`}
             >
               <Palette className="h-3.5 w-3.5" />

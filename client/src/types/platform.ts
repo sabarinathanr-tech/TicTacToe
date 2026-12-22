@@ -2,6 +2,30 @@ import { BotDifficulty, MatchOutcome, PlayerIndex } from '../engine/types';
 
 export type ThemeTokens = Record<string, string>;
 
+/** Returns true if a hex color has low relative luminance (dark background). */
+export function isDarkColor(color: string | undefined): boolean {
+  if (!color || color === 'transparent') return false;
+  const hex = color.trim().replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return false;
+  const r = parseInt(hex.slice(0, 2), 16) / 255;
+  const g = parseInt(hex.slice(2, 4), 16) / 255;
+  const b = parseInt(hex.slice(4, 6), 16) / 255;
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance < 0.35;
+}
+
+/** Ensures piece colors (like light cream O) stay legible on light UI cards. */
+export function getReadableOnLight(color: string | undefined, fallback: string): string {
+  if (!color || color === 'transparent') return fallback;
+  const hex = color.trim().replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return color;
+  const r = parseInt(hex.slice(0, 2), 16) / 255;
+  const g = parseInt(hex.slice(2, 4), 16) / 255;
+  const b = parseInt(hex.slice(4, 6), 16) / 255;
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 0.72 ? fallback : color;
+}
+
 export const DEFAULT_THEME_TOKENS: ThemeTokens = {
   '--board-bg': 'transparent',
   '--grid-line': '#14b8a6',

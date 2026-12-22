@@ -70,7 +70,7 @@ export const ClassicBoard: React.FC<ClassicBoardProps> = ({
     <div
       style={cssVars}
       className={`themed-board mx-auto w-full max-w-[340px] transition-colors duration-200 sm:max-w-[360px] ${
-        hasBoardSurface ? 'rounded-2xl p-4 sm:p-5' : 'p-1'
+        hasBoardSurface ? 'rounded-2xl border border-black/5 p-4 shadow-sm sm:p-5' : 'p-1'
       }`}
     >
       <div className="relative aspect-square w-full">

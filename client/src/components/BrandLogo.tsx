@@ -12,7 +12,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = 'h-9 w-9' }) =
     className={className}
     aria-label="GridArena Logo"
   >
-    <rect x="8" y="8" width="496" height="496" rx="116" fill="#ffffff" stroke="#99f6e4" strokeWidth="16" />
+    <rect x="8" y="8" width="496" height="496" rx="116" fill="#ffffff" stroke="#5eead4" strokeWidth="16" />
     {/* Balanced 3x3 grid lines */}
     <rect x="176" y="64" width="22" height="384" rx="11" fill="#14b8a6" />
     <rect x="314" y="64" width="22" height="384" rx="11" fill="#14b8a6" />

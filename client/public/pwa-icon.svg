@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="108" fill="#0a1512"/>
-  <!-- 3x3 Grid Lines -->
-  <rect x="172" y="44" width="24" height="424" rx="2" fill="#e3ecf6"/>
-  <rect x="316" y="44" width="24" height="424" rx="2" fill="#e3ecf6"/>
-  <rect x="44" y="172" width="424" height="24" rx="2" fill="#e3ecf6"/>
-  <rect x="44" y="316" width="424" height="24" rx="2" fill="#e3ecf6"/>
-  <!-- Top-Left Emerald X -->
-  <path d="M74 74L142 142M142 74L74 142" stroke="#10b77a" stroke-width="24" stroke-linecap="butt"/>
-  <!-- Center Gold Crown + Emerald Circle -->
-  <path d="M226 244L220 212L242 226L256 202L270 226L292 212L286 244C268 238 244 238 226 244Z" fill="#f7b519"/>
-  <circle cx="256" cy="274" r="32" fill="#10b77a"/>
-  <!-- Bottom-Right Sky Blue O -->
-  <circle cx="404" cy="404" r="36" stroke="#28aaf5" stroke-width="22"/>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="#ffffff" stroke="#5eead4" stroke-width="16"/>
+  <!-- Balanced 3x3 Grid Lines -->
+  <rect x="176" y="64" width="22" height="384" rx="11" fill="#14b8a6"/>
+  <rect x="314" y="64" width="22" height="384" rx="11" fill="#14b8a6"/>
+  <rect x="64" y="176" width="384" height="22" rx="11" fill="#14b8a6"/>
+  <rect x="64" y="314" width="384" height="22" rx="11" fill="#14b8a6"/>
+  <!-- Top-Left Teal X -->
+  <path d="M88 88L150 150M150 88L88 150" stroke="#0d9488" stroke-width="22" stroke-linecap="round"/>
+  <!-- Center Gold Crown + Emerald-Teal Circle -->
+  <path d="M229 242L224 214L243 226L256 206L269 226L288 214L283 242C266 237 246 237 229 242Z" fill="#f59e0b"/>
+  <circle cx="256" cy="276" r="28" fill="#0d9488"/>
+  <!-- Bottom-Right Coral Orange O -->
+  <circle cx="394" cy="394" r="32" stroke="#f97316" stroke-width="20"/>
 </svg>

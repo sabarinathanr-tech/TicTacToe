@@ -1,7 +1,7 @@
 import React from 'react';
 import { PlayerIndex, WinningLine } from '../engine/types';
 import { UltimateTTTMove, UltimateTTTState } from '../engine/ultimateTtt';
-import { DEFAULT_THEME_TOKENS, ThemeTokens } from '../types/platform';
+import { DEFAULT_THEME_TOKENS, isDarkColor, ThemeTokens } from '../types/platform';
 
 interface UltimateBoardProps {
   state: UltimateTTTState;
@@ -56,6 +56,7 @@ export const UltimateBoard: React.FC<UltimateBoardProps> = ({
   const strikeCoords = macroLine ? getMacroStrikeCoords(macroLine) : null;
   const strikeColor = macroWinnerIdx === 1 ? resolvedOColor : resolvedXColor;
   const hasBoardSurface = boardBg !== 'transparent';
+  const darkSurface = isDarkColor(boardBg);
 
   const cssVars = {
     ...boardTheme,
@@ -70,7 +71,7 @@ export const UltimateBoard: React.FC<UltimateBoardProps> = ({
     <div
       style={cssVars}
       className={`themed-board mx-auto w-full max-w-[540px] transition-colors duration-200 ${
-        hasBoardSurface ? 'rounded-2xl p-3 sm:p-4' : 'p-1'
+        hasBoardSurface ? 'rounded-2xl border border-black/5 p-3 shadow-sm sm:p-4' : 'p-1'
       }`}
     >
       <div className="relative aspect-square w-full">
@@ -206,7 +207,11 @@ export const UltimateBoard: React.FC<UltimateBoardProps> = ({
                       </svg>
                     )}
                     {macroOwner === 'draw' && (
-                      <span className="text-sm font-black uppercase tracking-wider text-slate-600 sm:text-base">
+                      <span
+                        className={`text-sm font-black uppercase tracking-wider sm:text-base ${
+                          darkSurface ? 'text-white' : 'text-slate-600'
+                        }`}
+                      >
                         Tie
                       </span>
                     )}

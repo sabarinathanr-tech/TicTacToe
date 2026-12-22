@@ -14,7 +14,13 @@ import {
 import { getGameEngine } from '../engine/registry';
 import { ClassicTTTState } from '../engine/tictactoe';
 import { UltimateTTTState } from '../engine/ultimateTtt';
-import { DEFAULT_THEME_TOKENS, MatchEndedPayload, MatchSnapshot } from '../types/platform';
+import {
+  DEFAULT_THEME_TOKENS,
+  getReadableOnLight,
+  isDarkColor,
+  MatchEndedPayload,
+  MatchSnapshot,
+} from '../types/platform';
 import { ClassicBoard } from './ClassicBoard';
 import { UltimateBoard } from './UltimateBoard';
 
@@ -83,6 +89,8 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
     match.players[match.myPlayerIndex]?.themeTokens || player0.themeTokens || DEFAULT_THEME_TOKENS;
   const xColor = player0.themeTokens?.['--x-color'] || boardTheme['--x-color'] || '#0d9488';
   const oColor = player1.themeTokens?.['--o-color'] || boardTheme['--o-color'] || '#f97316';
+  const xCardColor = getReadableOnLight(xColor, '#0d9488');
+  const oCardColor = getReadableOnLight(oColor, '#f97316');
   const boardBg = boardTheme['--board-bg'] || 'transparent';
 
   const myReward = useMemo(() => {
@@ -98,8 +106,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
   const didIWin =
     endedPayload?.outcome.status === 'win' && endedPayload.outcome.winner === match.myPlayerIndex;
   const hasSolidBoardBg = boardBg !== 'transparent';
-  const isDarkBoard =
-    hasSolidBoardBg && ['#090418', '#04140d', '#140709', '#14110b'].includes(boardBg.toLowerCase());
+  const isDarkBoard = isDarkColor(boardBg);
 
   return (
     <div className={`mx-auto max-w-2xl px-4 py-6 ${endedPayload && showResultPopup ? 'pb-36' : ''}`}>
@@ -113,7 +120,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition-all duration-150 hover:bg-stone-50 active:scale-[0.98]"
             >
               <Flag className="h-3.5 w-3.5 text-orange-500" />
-              <span>Forfeit Match</span>
+              <span>Give Up</span>
             </button>
           )}
 
@@ -188,7 +195,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
                       <div className="flex items-center gap-2">
                         <span
                           style={{
-                            color: isX ? xColor : oColor,
+                            color: isX ? xCardColor : oCardColor,
                           }}
                           className="shrink-0 text-base font-black leading-none"
                         >
@@ -279,7 +286,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
                         '--fall-dur': '1.6s',
                       } as React.CSSProperties
                     }
-                    className="confetti-piece absolute top-0 rounded-xs"
+                    className="confetti-piece absolute top-0 rounded-sm"
                   />
                 ))}
               </div>
@@ -293,7 +300,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
                 className={`animate-result-in mx-auto flex aspect-square w-full ${
                   match.gameSlug === 'tictactoe' ? 'max-w-[340px] sm:max-w-[360px]' : 'max-w-[440px]'
                 } cursor-pointer flex-col items-center justify-center rounded-2xl p-6 text-center transition-transform duration-150 active:scale-[0.98] ${
-                  hasSolidBoardBg ? '' : 'bg-[#faf8f5]'
+                  hasSolidBoardBg ? 'border border-black/5 shadow-sm' : 'border border-stone-200/80 bg-white/85 shadow-sm'
                 }`}
               >
                 {endedPayload.outcome.status === 'draw' ? (

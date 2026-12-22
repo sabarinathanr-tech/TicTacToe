@@ -5,7 +5,12 @@ import { ClassicTTTState } from '../engine/tictactoe';
 import { BotDifficulty, MatchOutcome, PlayerIndex } from '../engine/types';
 import { UltimateTTTState } from '../engine/ultimateTtt';
 import { triggerOutcomeHaptic, triggerTileHaptic } from '../lib/haptics';
-import { GameRating, ThemeTokens } from '../types/platform';
+import {
+  GameRating,
+  getReadableOnLight,
+  isDarkColor,
+  ThemeTokens,
+} from '../types/platform';
 import { ClassicBoard } from './ClassicBoard';
 import { ModeTab } from './MatchmakingModal';
 import { UltimateBoard } from './UltimateBoard';
@@ -76,10 +81,11 @@ export const GameHub: React.FC<GameHubProps> = ({
   const engine = getGameEngine(selectedSlug)!;
   const xColor = equippedTheme['--x-color'] || '#0d9488';
   const oColor = equippedTheme['--o-color'] || '#f97316';
+  const xCardColor = getReadableOnLight(xColor, '#0d9488');
+  const oCardColor = getReadableOnLight(oColor, '#f97316');
   const boardBg = equippedTheme['--board-bg'] || 'transparent';
   const hasSolidBoardBg = boardBg !== 'transparent';
-  const isDarkBoard =
-    hasSolidBoardBg && ['#090418', '#04140d', '#140709', '#14110b'].includes(boardBg.toLowerCase());
+  const isDarkBoard = isDarkColor(boardBg);
 
   const resetBoard = useCallback(
     (slug: 'tictactoe' | 'ultimate-ttt' = selectedSlug) => {
@@ -237,7 +243,7 @@ export const GameHub: React.FC<GameHubProps> = ({
               onClick={() => handleSwitchGame('tictactoe')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all duration-150 ${
                 selectedSlug === 'tictactoe'
-                  ? 'bg-white text-teal-700 shadow-xs'
+                  ? 'bg-white text-teal-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -248,7 +254,7 @@ export const GameHub: React.FC<GameHubProps> = ({
               onClick={() => handleSwitchGame('ultimate-ttt')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all duration-150 ${
                 selectedSlug === 'ultimate-ttt'
-                  ? 'bg-white text-teal-700 shadow-xs'
+                  ? 'bg-white text-teal-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -260,7 +266,7 @@ export const GameHub: React.FC<GameHubProps> = ({
             <button
               type="button"
               onClick={() => onOpenMatchmaking(selectedSlug, 'ranked')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
             >
               <Swords className="h-3.5 w-3.5" />
               <span>Play Online · {currentElo}</span>
@@ -287,7 +293,7 @@ export const GameHub: React.FC<GameHubProps> = ({
           >
             <div className="flex items-center gap-2.5">
               <span
-                style={{ color: xColor }}
+                style={{ color: xCardColor }}
                 className="text-xl font-black leading-none"
               >
                 X
@@ -326,7 +332,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                 Bot
               </span>
               <span
-                style={{ color: oColor }}
+                style={{ color: oCardColor }}
                 className="text-xl font-black leading-none"
               >
                 O
@@ -371,7 +377,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                 }}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold capitalize transition-all ${
                   difficulty === d
-                    ? 'bg-white text-teal-700 shadow-xs'
+                    ? 'bg-white text-teal-700 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -398,7 +404,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                       '--fall-dur': c.dur,
                     } as React.CSSProperties
                   }
-                  className="confetti-piece absolute top-0 rounded-xs"
+                  className="confetti-piece absolute top-0 rounded-sm"
                 />
               ))}
             </div>
@@ -412,7 +418,7 @@ export const GameHub: React.FC<GameHubProps> = ({
               className={`animate-result-in mx-auto flex aspect-square w-full ${
                 selectedSlug === 'tictactoe' ? 'max-w-[340px] sm:max-w-[360px]' : 'max-w-[440px]'
               } cursor-pointer flex-col items-center justify-center rounded-2xl p-6 text-center transition-transform duration-150 active:scale-[0.98] ${
-                hasSolidBoardBg ? '' : 'bg-[#faf8f5]'
+                hasSolidBoardBg ? 'border border-black/5 shadow-sm' : 'border border-stone-200/80 bg-white/85 shadow-sm'
               }`}
             >
               {outcome.status === 'draw' ? (
@@ -519,7 +525,7 @@ export const GameHub: React.FC<GameHubProps> = ({
             onClick={() => void handleShareResult()}
             title="Share score"
             aria-label="Share score"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 shadow-xs transition-all duration-150 hover:border-teal-300 hover:text-teal-700 active:scale-[0.97]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-600 shadow-sm transition-all duration-150 hover:border-teal-300 hover:text-teal-700 active:scale-[0.97]"
           >
             {sharedFeedback ? (
               <>

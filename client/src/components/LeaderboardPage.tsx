@@ -70,7 +70,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({ profile, ratin
           <p className="mt-1 text-xs font-medium text-slate-500">
             {isSupabaseConfigured
               ? 'Ranked by authoritative Elo rating and match completion integrity'
-              : 'Showing your local arcade stats (connect Supabase for global rankings)'}
+              : ''}
           </p>
         </div>
 

@@ -5,7 +5,6 @@ import {
   Clock,
   Coins,
   Flag,
-  History,
   RotateCcw,
   Sparkles,
   Zap,
@@ -139,7 +138,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className={endedPayload ? 'grid gap-6 lg:grid-cols-[1fr_340px]' : 'mx-auto max-w-2xl'}>
         {/* Main Board Column */}
         <div className="space-y-5">
           {/* Player Indicators + Shot Clock Bar */}
@@ -286,9 +285,9 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
           </div>
         </div>
 
-        {/* Right Sidebar: Post-Match Breakdown & Move History */}
-        <div className="space-y-4">
-          {endedPayload && (
+        {/* Post-Match Breakdown Sidebar */}
+        {endedPayload && (
+          <div className="space-y-4">
             <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
               {/* Subtle Coloured Result Header (WINNER! / DRAW!) */}
               <div
@@ -490,49 +489,8 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
                 </div>
               </div>
             </div>
-          )}
-
-          {/* Move History */}
-          <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <History className="h-4 w-4 text-teal-600" />
-              <span>Move History ({(endedPayload?.moveHistory ?? match.moveHistory).length})</span>
-            </div>
-
-            <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1 text-xs">
-              {(endedPayload?.moveHistory ?? match.moveHistory).length === 0 ? (
-                <p className="py-4 text-center text-slate-400">No moves placed yet.</p>
-              ) : (
-                (endedPayload?.moveHistory ?? match.moveHistory).map((rec) => {
-                  const m = rec.move as { board?: number; cell: number };
-                  const label =
-                    typeof m.board === 'number'
-                      ? `Board #${m.board + 1}, Cell #${m.cell + 1}`
-                      : `Cell #${m.cell + 1}`;
-                  return (
-                    <div
-                      key={rec.moveNumber}
-                      className="flex items-center justify-between rounded-lg border border-stone-100 bg-[#faf8f5] px-2.5 py-1.5"
-                    >
-                      <span className="font-mono text-slate-400">#{rec.moveNumber}</span>
-                      <span
-                        className={`font-black ${
-                          rec.playerIndex === 0 ? 'text-teal-600' : 'text-orange-500'
-                        }`}
-                      >
-                        {rec.playerIndex === 0 ? 'X' : 'O'}
-                      </span>
-                      <span className="font-medium text-slate-700">{label}</span>
-                      <span className="font-mono text-[10px] text-slate-400">
-                        {(rec.elapsedMs / 1000).toFixed(1)}s
-                      </span>
-                    </div>
-                  );
-                })
-              )}
-            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

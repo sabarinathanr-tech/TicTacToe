@@ -37,8 +37,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm">
+      <div className="animate-result-in relative w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-6 shadow-xl">
         <button
           type="button"
           onClick={onClose}

@@ -689,8 +689,6 @@ export function App() {
         )}
       </main>
 
-      <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} />
-
       <MatchmakingModal
         open={Boolean(lobbyTarget)}
         gameSlug={lobbyTarget?.slug || 'tictactoe'}
@@ -703,6 +701,8 @@ export function App() {
         onRequireAuth={() => setAuthModalOpen(true)}
         onStartOfflineBot={startOfflineBotMatch}
       />
+
+      <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </div>
   );
 }

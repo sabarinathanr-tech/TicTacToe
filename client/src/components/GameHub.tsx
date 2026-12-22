@@ -287,8 +287,8 @@ export const GameHub: React.FC<GameHubProps> = ({
           >
             <div className="flex items-center gap-2.5">
               <span
-                style={{ backgroundColor: xColor }}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-sm font-black text-white shadow-xs"
+                style={{ color: xColor }}
+                className="text-xl font-black leading-none"
               >
                 X
               </span>
@@ -326,8 +326,8 @@ export const GameHub: React.FC<GameHubProps> = ({
                 Bot
               </span>
               <span
-                style={{ backgroundColor: oColor }}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-sm font-black text-white shadow-xs"
+                style={{ color: oColor }}
+                className="text-xl font-black leading-none"
               >
                 O
               </span>

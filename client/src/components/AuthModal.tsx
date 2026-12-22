@@ -48,7 +48,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose }) => {
         </button>
 
         <div className="mb-6 flex items-center gap-3">
-          <BrandLogo className="h-10 w-10 rounded-xl ring-1 ring-slate-900/10" />
+          <BrandLogo className="h-10 w-10 shrink-0 drop-shadow-xs" />
           <h2 className="text-xl font-extrabold text-slate-900">Sign in to GridArena</h2>
         </div>
 

@@ -12,17 +12,32 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = 'h-9 w-9' }) =
     className={className}
     aria-label="GridArena Logo"
   >
-    <rect width="512" height="512" rx="108" fill="#0a1512" />
-    <rect x="172" y="44" width="24" height="424" rx="2" fill="#e3ecf6" />
-    <rect x="316" y="44" width="24" height="424" rx="2" fill="#e3ecf6" />
-    <rect x="44" y="172" width="424" height="24" rx="2" fill="#e3ecf6" />
-    <rect x="44" y="316" width="424" height="24" rx="2" fill="#e3ecf6" />
-    <path d="M74 74L142 142M142 74L74 142" stroke="#10b77a" strokeWidth="24" strokeLinecap="butt" />
+    <defs>
+      <linearGradient id="ga-logo-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#122b24" />
+        <stop offset="100%" stopColor="#091512" />
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="124" fill="url(#ga-logo-bg)" />
+    {/* Balanced 3x3 grid lines */}
+    <rect x="176" y="60" width="22" height="392" rx="11" fill="#edf4fb" />
+    <rect x="314" y="60" width="22" height="392" rx="11" fill="#edf4fb" />
+    <rect x="60" y="176" width="392" height="22" rx="11" fill="#edf4fb" />
+    <rect x="60" y="314" width="392" height="22" rx="11" fill="#edf4fb" />
+    {/* Top-Left Emerald X */}
     <path
-      d="M226 244L220 212L242 226L256 202L270 226L292 212L286 244C268 238 244 238 226 244Z"
-      fill="#f7b519"
+      d="M86 86L150 150M150 86L86 150"
+      stroke="#10c482"
+      strokeWidth="22"
+      strokeLinecap="round"
     />
-    <circle cx="256" cy="274" r="32" fill="#10b77a" />
-    <circle cx="404" cy="404" r="36" stroke="#28aaf5" strokeWidth="22" />
+    {/* Center Gold Crown + Emerald Circle */}
+    <path
+      d="M229 242L224 214L243 226L256 206L269 226L288 214L283 242C266 237 246 237 229 242Z"
+      fill="#fbbf24"
+    />
+    <circle cx="256" cy="276" r="28" fill="#10c482" />
+    {/* Bottom-Right Sky Blue O */}
+    <circle cx="394" cy="394" r="32" stroke="#38bdf8" strokeWidth="20" />
   </svg>
 );

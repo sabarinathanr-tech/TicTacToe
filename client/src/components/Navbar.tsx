@@ -75,9 +75,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('hub')}
-            className="flex items-center gap-2 text-left transition-opacity duration-150 hover:opacity-85 active:scale-[0.98]"
+            className="flex items-center gap-2.5 text-left transition-opacity duration-150 hover:opacity-85 active:scale-[0.98]"
           >
-            <BrandLogo className="h-8 w-8 rounded-lg ring-1 ring-slate-900/10" />
+            <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-xs" />
             <span className="text-base font-extrabold tracking-tight text-slate-900">
               GridArena
             </span>

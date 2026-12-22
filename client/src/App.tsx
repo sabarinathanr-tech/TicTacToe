@@ -629,7 +629,12 @@ export function App() {
     <div className="min-h-screen text-slate-900">
       <Navbar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={(tab) => {
+          if (tab === 'hub' && activeMatch && (endedPayload || activeMatch.isLocalOffline)) {
+            handleLeaveToHub();
+          }
+          setActiveTab(tab);
+        }}
         connectionState={connectionState}
         profile={profile}
         isGuest={isGuest}
@@ -665,7 +670,6 @@ export function App() {
             opponentGraceSeconds={opponentGraceSeconds}
             onMakeMove={handleMakeMove}
             onForfeit={handleForfeit}
-            onLeaveToHub={handleLeaveToHub}
             onPlayAgain={handlePlayAgain}
           />
         ) : activeTab === 'hub' ? (

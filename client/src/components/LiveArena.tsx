@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowLeft,
+  Award,
   Clock,
   Coins,
   Flag,
   RotateCcw,
   Sparkles,
+  X,
   Zap,
 } from 'lucide-react';
 import { getGameEngine } from '../engine/registry';
@@ -23,7 +24,6 @@ interface LiveArenaProps {
   opponentGraceSeconds: number | null;
   onMakeMove: (move: unknown) => void;
   onForfeit: () => void;
-  onLeaveToHub: () => void;
   onPlayAgain: () => void;
 }
 
@@ -34,11 +34,19 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
   opponentGraceSeconds,
   onMakeMove,
   onForfeit,
-  onLeaveToHub,
   onPlayAgain,
 }) => {
   const [secondsLeft, setSecondsLeft] = useState(20);
+  const [showResultPopup, setShowResultPopup] = useState(false);
   const engine = getGameEngine(match.gameSlug);
+
+  useEffect(() => {
+    if (endedPayload) {
+      setShowResultPopup(true);
+    } else {
+      setShowResultPopup(false);
+    }
+  }, [endedPayload]);
 
   const clockOffsetMs = useMemo(() => {
     if (!match.serverTime) return 0;
@@ -86,22 +94,20 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
     hasSolidBoardBg && ['#090418', '#04140d', '#140709', '#14110b'].includes(boardBg.toLowerCase());
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6">
+    <div className="mx-auto max-w-2xl px-4 py-6">
       {/* Top Action Bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={endedPayload ? onLeaveToHub : onForfeit}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition-all duration-150 hover:bg-stone-50 active:scale-[0.98]"
-          >
-            {endedPayload ? (
-              <ArrowLeft className="h-3.5 w-3.5" />
-            ) : (
+          {!endedPayload && (
+            <button
+              type="button"
+              onClick={onForfeit}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition-all duration-150 hover:bg-stone-50 active:scale-[0.98]"
+            >
               <Flag className="h-3.5 w-3.5 text-orange-500" />
-            )}
-            <span>{endedPayload ? 'Back to Hub' : 'Forfeit Match'}</span>
-          </button>
+              <span>Forfeit Match</span>
+            </button>
+          )}
 
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
@@ -113,8 +119,8 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
           </div>
         </div>
 
-        {/* Shot Clock Pill */}
-        {!endedPayload && (
+        {/* Shot Clock Pill or Quick Post-Match Controls */}
+        {!endedPayload ? (
           <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 shadow-sm">
             <Clock
               className={`h-4 w-4 transition-colors ${
@@ -124,6 +130,27 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
             <span className="text-xs font-bold text-slate-700">
               {match.isPaused ? 'Timer Paused' : `${secondsLeft}s turn clock`}
             </span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            {!showResultPopup && (
+              <button
+                type="button"
+                onClick={() => setShowResultPopup(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition-all duration-150 hover:bg-stone-50 active:scale-[0.98]"
+              >
+                <Award className="h-3.5 w-3.5 text-orange-500" />
+                <span>Rewards</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onPlayAgain}
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
+            >
+              <RotateCcw className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-45" />
+              <span>Play Again</span>
+            </button>
           </div>
         )}
       </div>
@@ -138,7 +165,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
         </div>
       )}
 
-      <div className={endedPayload ? 'grid gap-6 lg:grid-cols-[1fr_340px]' : 'mx-auto max-w-2xl'}>
+      <div className="space-y-5">
         {/* Main Board Column */}
         <div className="space-y-5">
           {/* Player Indicators + Shot Clock Bar */}
@@ -285,103 +312,173 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
           </div>
         </div>
 
-        {/* Post-Match Breakdown Sidebar */}
-        {endedPayload && (
-          <div className="space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-              {/* Subtle Coloured Result Header (WINNER! / DRAW!) */}
-              <div
-                style={hasSolidBoardBg ? { backgroundColor: boardBg } : undefined}
-                className={`flex flex-col items-center justify-center border-b border-stone-100 px-5 py-6 text-center transition-colors ${
-                  hasSolidBoardBg
-                    ? ''
-                    : isWinnerX
-                      ? 'bg-gradient-to-br from-teal-50 to-emerald-50/60'
-                      : isWinnerO
-                        ? 'bg-gradient-to-br from-orange-50 to-amber-50/60'
-                        : 'bg-gradient-to-br from-teal-50/60 via-stone-50 to-orange-50/60'
+      </div>
+
+      {/* Floating Post-Match Summary Popup */}
+      {endedPayload && showResultPopup && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
+          onClick={() => setShowResultPopup(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Match Result Summary"
+        >
+          <div
+            className="animate-result-in relative w-full max-w-md overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowResultPopup(false)}
+              aria-label="Close match summary"
+              className={`absolute right-3.5 top-3.5 z-10 rounded-xl p-1.5 transition ${
+                isDarkBoard
+                  ? 'bg-white/10 text-white hover:bg-white/20'
+                  : 'bg-white/80 text-slate-500 ring-1 ring-stone-200/80 hover:bg-white hover:text-slate-900'
+              }`}
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            {/* Result Header */}
+            <div
+              style={hasSolidBoardBg ? { backgroundColor: boardBg } : undefined}
+              className={`flex flex-col items-center justify-center border-b border-stone-100 px-6 pb-5 pt-6 text-center transition-colors ${
+                hasSolidBoardBg
+                  ? ''
+                  : isWinnerX
+                    ? 'bg-gradient-to-br from-teal-50 to-emerald-50/70'
+                    : isWinnerO
+                      ? 'bg-gradient-to-br from-orange-50 to-amber-50/70'
+                      : 'bg-gradient-to-br from-teal-50/60 via-stone-50 to-orange-50/60'
+              }`}
+            >
+              {endedPayload.outcome.status === 'draw' ? (
+                <>
+                  <div className="flex items-center justify-center gap-3">
+                    <svg viewBox="0 0 100 100" className="animate-mark-pop h-12 w-12">
+                      <path
+                        d="M25 25L75 75M75 25L25 75"
+                        stroke={xColor}
+                        strokeWidth="13"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 100 100" className="animate-mark-pop h-12 w-12">
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="26"
+                        fill="none"
+                        stroke={oColor}
+                        strokeWidth="12"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className={`mt-2 text-2xl font-black tracking-wide ${
+                      isDarkBoard ? 'text-white' : 'text-slate-800'
+                    }`}
+                  >
+                    {endedPayload.endReason === 'abandoned' ? 'ABANDONED!' : 'DRAW!'}
+                  </div>
+                </>
+              ) : (
+                <>
+                  {endedPayload.outcome.winner === 0 ? (
+                    <svg viewBox="0 0 100 100" className="animate-mark-pop h-14 w-14">
+                      <path
+                        d="M25 25L75 75M75 25L25 75"
+                        stroke={xColor}
+                        strokeWidth="13"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 100 100" className="animate-mark-pop h-14 w-14">
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="26"
+                        fill="none"
+                        stroke={oColor}
+                        strokeWidth="12"
+                      />
+                    </svg>
+                  )}
+                  <div
+                    className={`mt-2 text-2xl font-black tracking-wide ${
+                      isDarkBoard ? 'text-white' : 'text-slate-900'
+                    }`}
+                  >
+                    WINNER!
+                  </div>
+                  <div
+                    className={`mt-0.5 text-xs font-bold ${
+                      isDarkBoard ? 'text-slate-200' : 'text-slate-600'
+                    }`}
+                  >
+                    {endedPayload.outcome.winner === match.myPlayerIndex
+                      ? 'You won this match'
+                      : `${match.players[endedPayload.outcome.winner ?? 1]?.username} wins`}
+                  </div>
+                </>
+              )}
+              <span
+                className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold capitalize ${
+                  isDarkBoard ? 'bg-white/10 text-slate-200' : 'bg-white/80 text-slate-600 ring-1 ring-stone-200/80'
                 }`}
               >
-                {endedPayload.outcome.status === 'draw' ? (
-                  <>
-                    <div className="flex items-center justify-center gap-3">
-                      <svg viewBox="0 0 100 100" className="animate-mark-pop h-12 w-12">
-                        <path
-                          d="M25 25L75 75M75 25L25 75"
-                          stroke={xColor}
-                          strokeWidth="13"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <svg viewBox="0 0 100 100" className="animate-mark-pop h-12 w-12">
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="26"
-                          fill="none"
-                          stroke={oColor}
-                          strokeWidth="12"
-                        />
-                      </svg>
-                    </div>
-                    <div
-                      className={`mt-2 text-2xl font-black tracking-wide ${
-                        isDarkBoard ? 'text-white' : 'text-slate-800'
-                      }`}
-                    >
-                      {endedPayload.endReason === 'abandoned' ? 'ABANDONED!' : 'DRAW!'}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {endedPayload.outcome.winner === 0 ? (
-                      <svg viewBox="0 0 100 100" className="animate-mark-pop h-14 w-14">
-                        <path
-                          d="M25 25L75 75M75 25L25 75"
-                          stroke={xColor}
-                          strokeWidth="13"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 100 100" className="animate-mark-pop h-14 w-14">
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="26"
-                          fill="none"
-                          stroke={oColor}
-                          strokeWidth="12"
-                        />
-                      </svg>
-                    )}
-                    <div
-                      className={`mt-2 text-2xl font-black tracking-wide ${
-                        isDarkBoard ? 'text-white' : 'text-slate-900'
-                      }`}
-                    >
-                      WINNER!
-                    </div>
-                    <div
-                      className={`mt-0.5 text-xs font-bold ${
-                        isDarkBoard ? 'text-slate-200' : 'text-slate-600'
-                      }`}
-                    >
-                      {endedPayload.outcome.winner === match.myPlayerIndex
-                        ? 'You won this match'
-                        : `${match.players[endedPayload.outcome.winner ?? 1]?.username} wins`}
-                    </div>
-                  </>
-                )}
-              </div>
+                {endedPayload.endReason.replace('_', ' ')}
+              </span>
+            </div>
 
-              <div className="p-5">
-                <p className="mb-3 text-center text-xs font-semibold capitalize text-slate-500">
-                  Match status: {endedPayload.endReason.replace('_', ' ')}
-                </p>
+            <div className="p-5">
+              {myReward ? (
+                <>
+                  {/* At-a-glance Summary Pills */}
+                  <div className="mb-4 grid grid-cols-3 gap-2.5 text-center">
+                    <div className="rounded-2xl border border-orange-200/80 bg-orange-50/70 px-2.5 py-2.5">
+                      <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-orange-700">
+                        <Coins className="h-3.5 w-3.5 text-orange-500" />
+                        <span>Gold</span>
+                      </div>
+                      <div className="mt-1 font-mono text-lg font-black text-orange-700">
+                        +{myReward.breakdown.totalGold}
+                      </div>
+                    </div>
 
-                {myReward ? (
-                  <div className="space-y-2 rounded-xl border border-stone-200 bg-[#faf8f5] p-3.5 text-xs">
+                    <div className="rounded-2xl border border-teal-200/80 bg-teal-50/70 px-2.5 py-2.5">
+                      <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                        <Zap className="h-3.5 w-3.5 text-teal-600" />
+                        <span>XP</span>
+                      </div>
+                      <div className="mt-1 font-mono text-lg font-black text-teal-700">
+                        +{myReward.breakdown.xpDelta}
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl border border-stone-200 bg-[#faf8f5] px-2.5 py-2.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Elo ({myReward.newElo})
+                      </div>
+                      <div
+                        className={`mt-1 font-mono text-lg font-black ${
+                          myReward.breakdown.eloDelta > 0
+                            ? 'text-teal-600'
+                            : myReward.breakdown.eloDelta < 0
+                              ? 'text-rose-600'
+                              : 'text-slate-700'
+                        }`}
+                      >
+                        {myReward.breakdown.eloDelta >= 0 ? '+' : ''}
+                        {myReward.breakdown.eloDelta}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Detailed Multiplier Breakdown */}
+                  <div className="space-y-2 rounded-2xl border border-stone-200 bg-[#faf8f5] p-3.5 text-xs">
                     <div className="flex justify-between text-slate-600">
                       <span>Base Gold</span>
                       <span className="font-mono font-semibold text-slate-900">
@@ -401,7 +498,7 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
                       </span>
                     </div>
                     <div className="flex justify-between text-slate-600">
-                      <span>Speed & Efficiency Bonus</span>
+                      <span>Speed &amp; Efficiency Bonus</span>
                       <span className="font-mono font-bold text-teal-600">
                         +{(myReward.breakdown.speedBonus * 100).toFixed(0)}%
                       </span>
@@ -420,78 +517,32 @@ export const LiveArena: React.FC<LiveArenaProps> = ({
                         </span>
                       </div>
                     )}
-
-                    <div className="my-2 flex items-center justify-between border-t border-stone-200 pt-2 text-sm font-extrabold">
-                      <span className="flex items-center gap-1.5 text-orange-700">
-                        <Coins className="h-4 w-4 text-orange-500" />
-                        Gold Earned
-                      </span>
-                      <span className="font-mono text-orange-700">
-                        +{myReward.breakdown.totalGold}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs font-semibold">
-                      <span className="flex items-center gap-1 text-teal-700">
-                        <Zap className="h-3.5 w-3.5" />
-                        XP Earned
-                      </span>
-                      <span className="font-mono text-teal-700">
-                        +{myReward.breakdown.xpDelta} XP
-                      </span>
-                    </div>
-
                     {myReward.breakdown.dailyCustomCapApplied && (
-                      <p className="text-[10px] font-medium text-orange-700">
+                      <p className="pt-1 text-[11px] font-medium text-orange-700">
                         Daily 300 Gold cap for Custom Rooms reached.
                       </p>
                     )}
-
-                    <div className="flex items-center justify-between text-xs font-semibold">
-                      <span className="text-slate-500">Elo Rating Change</span>
-                      <span
-                        className={`font-mono font-bold ${
-                          myReward.breakdown.eloDelta > 0
-                            ? 'text-teal-600'
-                            : myReward.breakdown.eloDelta < 0
-                              ? 'text-rose-600'
-                              : 'text-slate-600'
-                        }`}
-                      >
-                        {myReward.breakdown.eloDelta >= 0 ? '+' : ''}
-                        {myReward.breakdown.eloDelta} (Now {myReward.newElo})
-                      </span>
-                    </div>
                   </div>
-                ) : (
-                  <div className="rounded-xl border border-stone-200 bg-[#faf8f5] p-3 text-xs text-slate-600">
-                    <Sparkles className="mb-1 h-4 w-4 text-teal-600" />
-                    Match completed. Sign in online for Ranked Elo & global leaderboards!
-                  </div>
-                )}
-
-                <div className="mt-4 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={onPlayAgain}
-                    className="group flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-600 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-45" />
-                    <span>Play Again</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onLeaveToHub}
-                    className="rounded-xl border border-stone-200 bg-stone-100 px-4 py-2.5 text-xs font-bold text-slate-700 transition-all duration-150 hover:bg-stone-200 active:scale-[0.98]"
-                  >
-                    Hub
-                  </button>
+                </>
+              ) : (
+                <div className="rounded-2xl border border-stone-200 bg-[#faf8f5] p-3.5 text-xs text-slate-600">
+                  <Sparkles className="mb-1 h-4 w-4 text-teal-600" />
+                  Match completed. Sign in online for Ranked Elo &amp; global leaderboards!
                 </div>
-              </div>
+              )}
+
+              <button
+                type="button"
+                onClick={onPlayAgain}
+                className="group mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-teal-600 py-3 text-sm font-bold text-white shadow-sm transition-all duration-150 hover:bg-teal-700 active:scale-[0.98]"
+              >
+                <RotateCcw className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-45" />
+                <span>Play Again</span>
+              </button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
